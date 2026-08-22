@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Builder Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- APP -->
+    <!-- ========================= -->
+
+    <div class="app">
+
+        <!-- ========================= -->
+        <!-- SIDEBAR -->
+        <!-- ========================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+
+                <div>
+                    <h2>ResumePro</h2>
+                    <span>AI Resume Builder</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active" data-section="personal">
+                    <span class="nav-number">01</span>
+                    Personal
+                </button>
+
+                <button class="nav-item" data-section="summary">
+                    <span class="nav-number">02</span>
+                    Summary
+                </button>
+
+                <button class="nav-item" data-section="experience">
+                    <span class="nav-number">03</span>
+                    Experience
+                </button>
+
+                <button class="nav-item" data-section="education">
+                    <span class="nav-number">04</span>
+                    Education
+                </button>
+
+                <button class="nav-item" data-section="skills">
+                    <span class="nav-number">05</span>
+                    Skills
+                </button>
+
+                <button class="nav-item" data-section="projects">
+                    <span class="nav-number">06</span>
+                    Projects
+                </button>
+
+                <button class="nav-item" data-section="additional">
+                    <span class="nav-number">07</span>
+                    Additional
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="progress-box">
+
+                    <div class="progress-header">
+                        <span>Resume Progress</span>
+                        <strong id="progressPercent">0%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div id="progressFill"></div>
+                    </div>
+
+                </div>
+
+                <button class="theme-btn" id="themeBtn">
+                    <span>◐</span>
+                    Change Theme
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ========================= -->
+        <!-- MAIN -->
+        <!-- ========================= -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <p class="eyebrow">RESUME BUILDER</p>
+
+                    <h1>Create your professional resume</h1>
+
+                    <p class="subtitle">
+                        Build an ATS-friendly resume that helps you stand out.
+                    </p>
+
+                </div>
+
+                <div class="top-actions">
+
+                    <button class="btn btn-secondary" id="resetBtn">
+                        New Resume
+                    </button>
+
+                    <button class="btn btn-primary" id="downloadBtn">
+                        Download PDF
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ========================= -->
+            <!-- BUILDER AREA -->
+            <!-- ========================= -->
+
+            <div class="builder">
+
+                <!-- ========================= -->
+                <!-- LEFT PANEL -->
+                <!-- ========================= -->
+
+                <section class="editor-panel">
+
+                    <!-- PERSONAL -->
+
+                    <div class="form-section active" id="section-personal">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">01</span>
+
+                                <h2>Personal Information</h2>
+
+                                <p>
+                                    Add your basic contact information.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="photo-upload">
+
+                            <div class="photo-preview" id="photoPreview">
+                                <span>👤</span>
+                            </div>
+
+                            <div>
+
+                                <h3>Profile Photo</h3>
+
+                                <p>
+                                    Use a professional photo.
+                                </p>
+
+                                <label class="upload-btn">
+
+                                    Upload Photo
+
+                                    <input
+                                        type="file"
+                                        id="profileImage"
+                                        accept="image/*"
+                                        hidden
+                                    >
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="input-group">
+
+                                <label for="name">
+                                    Full Name <span>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    placeholder="John Doe"
+                                >
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="jobTitle">
+                                    Professional Title
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="jobTitle"
+                                    placeholder="Software Developer"
+                                >
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="email">
+                                    Email <span>*</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    placeholder="john@example.com"
+                                >
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="phone">
+                                    Phone <span>*</span>
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    placeholder="+91 98765 43210"
+                                >
+
+                            </div>
+
+
+                            <div class="input-group full-width">
+
+                                <label for="address">
+                                    Location
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="address"
+                                    placeholder="Vadodara, Gujarat, India"
+                                >
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="linkedin">
+                                    LinkedIn
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="linkedin"
+                                    placeholder="linkedin.com/in/johndoe"
+                                >
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="github">
+                                    GitHub
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="github"
+                                    placeholder="github.com/johndoe"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <button class="next-btn" data-next="summary">
+                            Continue to Summary →
+                        </button>
+
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- SUMMARY -->
+                    <!-- ========================= -->
+
+                    <div class="form-section" id="section-summary">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">02</span>
+
+                                <h2>Professional Summary</h2>
+
+                                <p>
+                                    Tell employers who you are and what you do.
+                                </p>
+                            </div>
+
+                            <button class="ai-btn" id="aiSummaryBtn">
+                                ✨ Improve with AI
+                            </button>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label for="summary">
+                                Professional Summary
+                            </label>
+
+                            <textarea
+                                id="summary"
+                                rows="8"
+                                placeholder="Example: Motivated software developer with experience in Python, web development and database management..."
+                            ></textarea>
+
+                            <div class="textarea-footer">
+
+                                <span>
+                                    Keep it concise and professional.
+                                </span>
+
+                                <span id="summaryCount">
+                                    0 / 500
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="tips-box">
+
+                            <div class="tips-icon">✨</div>
+
+                            <div>
+
+                                <strong>AI Writing Tip</strong>
+
+                                <p>
+                                    Highlight your strongest skills,
+                                    experience and career goals.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="next-btn" data-next="experience">
+                            Continue to Experience →
+                        </button>
+
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- EXPERIENCE -->
+                    <!-- ========================= -->
+
+                    <div class="form-section" id="section-experience">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">03</span>
+
+                                <h2>Work Experience</h2>
+
+                                <p>
+                                    Add your professional experience.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div id="experienceContainer">
+
+                            <div class="dynamic-card experience-card">
+
+                                <div class="card-header">
+
+                                    <h3>Experience #1</h3>
+
+                                    <button
+                                        class="remove-btn"
+                                        type="button"
+                                    >
+                                        Remove
+                                    </button>
+
+                                </div>
+
+
+                                <div class="form-grid">
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Job Title
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-job"
+                                            placeholder="Software Developer"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Company
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-company"
+                                            placeholder="ABC Technologies"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Start Date
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-start"
+                                            placeholder="Jan 2025"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            End Date
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="experience-end"
+                                            placeholder="Present"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group full-width">
+
+                                        <label>
+                                            Description
+                                        </label>
+
+                                        <textarea
+                                            class="experience-description"
+                                            rows="5"
+                                            placeholder="Describe your responsibilities and achievements..."
+                                        ></textarea>
+
+                                    </div>
+
+                                </div>
+
+
+                                <button
+                                    class="ai-small-btn improve-experience"
+                                    type="button"
+                                >
+                                    ✨ Improve with AI
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="add-btn"
+                            id="addExperienceBtn"
+                            type="button"
+                        >
+                            + Add Another Experience
+                        </button>
+
+
+                        <button class="next-btn" data-next="education">
+                            Continue to Education →
+                        </button>
+
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- EDUCATION -->
+                    <!-- ========================= -->
+
+                    <div class="form-section" id="section-education">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">04</span>
+
+                                <h2>Education</h2>
+
+                                <p>
+                                    Add your academic background.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div id="educationContainer">
+
+                            <div class="dynamic-card education-card">
+
+                                <div class="card-header">
+
+                                    <h3>Education #1</h3>
+
+                                    <button
+                                        class="remove-btn"
+                                        type="button"
+                                    >
+                                        Remove
+                                    </button>
+
+                                </div>
+
+
+                                <div class="form-grid">
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Degree / Course
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-degree"
+                                            placeholder="Bachelor of Technology"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Institution
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-institution"
+                                            placeholder="ABC University"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Start Year
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-start"
+                                            placeholder="2022"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            End Year
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-end"
+                                            placeholder="2026"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Grade / CGPA
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="education-grade"
+                                            placeholder="8.5 CGPA"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="add-btn"
+                            id="addEducationBtn"
+                            type="button"
+                        >
+                            + Add Another Education
+                        </button>
+
+
+                        <button class="next-btn" data-next="skills">
+                            Continue to Skills →
+                        </button>
+
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- SKILLS -->
+                    <!-- ========================= -->
+
+                    <div class="form-section" id="section-skills">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">05</span>
+
+                                <h2>Skills</h2>
+
+                                <p>
+                                    Add your technical and professional skills.
+                                </p>
+                            </div>
+
+                            <button class="ai-btn" id="aiSkillsBtn">
+                                ✨ Suggest Skills
+                            </button>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>
+                                Skills
+                            </label>
+
+                            <textarea
+                                id="skills"
+                                rows="6"
+                                placeholder="Python&#10;JavaScript&#10;HTML&#10;CSS&#10;SQL&#10;Git"
+                            ></textarea>
+
+                            <div class="textarea-footer">
+
+                                <span>
+                                    Enter one skill per line.
+                                </span>
+
+                                <span id="skillsCount">
+                                    0 skills
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="skill-suggestions" id="skillSuggestions">
+
+                            <!-- AI suggestions will appear here -->
+
+                        </div>
+
+
+                        <button class="next-btn" data-next="projects">
+                            Continue to Projects →
+                        </button>
+
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- PROJECTS -->
+                    <!-- ========================= -->
+
+                    <div class="form-section" id="section-projects">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">06</span>
+
+                                <h2>Projects</h2>
+
+                                <p>
+                                    Showcase your best work.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div id="projectsContainer">
+
+                            <div class="dynamic-card project-card">
+
+                                <div class="card-header">
+
+                                    <h3>Project #1</h3>
+
+                                    <button
+                                        class="remove-btn"
+                                        type="button"
+                                    >
+                                        Remove
+                                    </button>
+
+                                </div>
+
+
+                                <div class="form-grid">
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Project Name
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="project-name"
+                                            placeholder="AI Resume Builder"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Technologies
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="project-tech"
+                                            placeholder="Python, Flask, JavaScript, SQL"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="input-group full-width">
+
+                                        <label>
+                                            Project Description
+                                        </label>
+
+                                        <textarea
+                                            class="project-description"
+                                            rows="5"
+                                            placeholder="Describe your project..."
+                                        ></textarea>
+
+                                    </div>
+
+
+                                    <div class="input-group">
+
+                                        <label>
+                                            Project Link
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="project-link"
+                                            placeholder="github.com/johndoe/project"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <button
+                                    class="ai-small-btn improve-project"
+                                    type="button"
+                                >
+                                    ✨ Improve with AI
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="add-btn"
+                            id="addProjectBtn"
+                            type="button"
+                        >
+                            + Add Another Project
+                        </button>
+
+
+                        <button class="next-btn" data-next="additional">
+                            Continue to Additional Information →
+                        </button>
+
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- ADDITIONAL -->
+                    <!-- ========================= -->
+
+                    <div class="form-section" id="section-additional">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="section-label">07</span>
+
+                                <h2>Additional Information</h2>
+
+                                <p>
+                                    Add languages, certifications and achievements.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="input-group">
+
+                                <label for="languages">
+                                    Languages
+                                </label>
+
+                                <textarea
+                                    id="languages"
+                                    rows="5"
+                                    placeholder="English&#10;Hindi&#10;Gujarati"
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label for="certifications">
+                                    Certifications
+                                </label>
+
+                                <textarea
+                                    id="certifications"
+                                    rows="5"
+                                    placeholder="Python Certification&#10;Google Digital Marketing"
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="input-group full-width">
+
+                                <label for="achievements">
+                                    Achievements
+                                </label>
+
+                                <textarea
+                                    id="achievements"
+                                    rows="5"
+                                    placeholder="Hackathon winner&#10;College football tournament winner"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="finish-box">
+
+                            <div class="finish-icon">
+                                ✓
+                            </div>
+
+                            <div>
+
+                                <h3>Your resume is almost ready!</h3>
+
+                                <p>
+                                    Review the live preview and download
+                                    your professional resume.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="generate-btn"
+                            id="generateBtn"
+                            type="button"
+                        >
+                            Generate Professional Resume
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- PREVIEW -->
+                <!-- ========================= -->
+
+                <section class="preview-panel">
+
+                    <div class="preview-header">
+
+                        <div>
+
+                            <span>LIVE PREVIEW</span>
+
+                            <h2>Your Resume</h2>
+
+                        </div>
+
+
+                        <div class="template-selector">
+
+                            <label for="templateSelect">
+                                Template
+                            </label>
+
+                            <select id="templateSelect">
+
+                                <option value="modern">
+                                    Modern
+                                </option>
+
+                                <option value="professional">
+                                    Professional
+                                </option>
+
+                                <option value="minimal">
+                                    Minimal
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESUME PAPER -->
+
+                    <div class="resume-wrapper">
+
+                        <article class="resume-paper" id="resumePreview">
+
+                            <div class="resume-empty">
+
+                                <div class="empty-icon">
+                                    ✨
+                                </div>
+
+                                <h2>Your resume will appear here</h2>
+
+                                <p>
+                                    Fill in your information and
+                                    watch your resume update.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- PREVIEW ACTIONS -->
+
+                    <div class="preview-actions">
+
+                        <button
+                            class="preview-action"
+                            id="zoomOut"
+                            type="button"
+                        >
+                            −
+                        </button>
+
+                        <span id="zoomLevel">
+                            100%
+                        </span>
+
+                        <button
+                            class="preview-action"
+                            id="zoomIn"
+                            type="button"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- TOAST -->
+    <!-- ========================= -->
+
+    <div class="toast" id="toast">
+
+        <span class="toast-icon">✓</span>
+
+        <span id="toastMessage">
+            Success
+        </span>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- JS -->
+    <!-- ========================= -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
